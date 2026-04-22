@@ -4,8 +4,6 @@ class_name Board
 
 const COLS = 7
 const ROWS = 6
-const PIECE_SIZE = 64.0
-const PADDING = 10.0
 
 # Estados: 0 = vacío, 1 = jugador 1 (rojo), 2 = jugador 2 (amarillo)
 var board: Array[Array]
