@@ -27,62 +27,62 @@
 ## Característica Implementadas ✓
 
 ### Lógica del Juego
-- ✓ Matriz interna 7×6 para rastrear estado
-- ✓ Colocación de fichas con validación de columnas
-- ✓ Caída natural de fichas a posición más baja
-- ✓ Sistema de turnos alternado (Jugador 1 ↔ Jugador 2)
-- ✓ Prevención de movimientos inválidos (columna llena)
-- ✓ Detección de ganador en 4 direcciones
-- ✓ Detección de empate (tablero lleno)
-- ✓ Reinicio del juego
+-  Matriz interna 7×6 para rastrear estado
+-  Colocación de fichas con validación de columnas
+-  Caída natural de fichas a posición más baja
+-  Sistema de turnos alternado (Jugador 1 ↔ Jugador 2)
+-  Prevención de movimientos inválidos (columna llena)
+-  Detección de ganador en 4 direcciones
+-  Detección de empate (tablero lleno)
+-  Reinicio del juego
 
 ### Detección de Victoria
-- ✓ Horizontal (izquierda-derecha)
-- ✓ Vertical (arriba-abajo)
-- ✓ Diagonal (abajo-derecha)
-- ✓ Diagonal (arriba-derecha)
-- ✓ Algoritmo optimizado O(1)
-- ✓ Validación 4+ fichas consecutivas
+-  Horizontal (izquierda-derecha)
+-  Vertical (arriba-abajo)
+-  Diagonal (abajo-derecha)
+-  Diagonal (arriba-derecha)
+-  Algoritmo optimizado O(1)
+-  Validación 4+ fichas consecutivas
 
 ### Interfaz de Usuario
-- ✓ Visualización clara del tablero
-- ✓ Fichas de color diferenciadas (Rojo/Amarillo)
-- ✓ Indicador de turno actual
-- ✓ Mensaje de victoria/empate
-- ✓ Instrucciones en pantalla
-- ✓ Línea ganadora resaltada en verde
-- ✓ Controles responsivos (clic del ratón)
+-  Visualización clara del tablero
+-  Fichas de color diferenciadas (Rojo/Amarillo)
+-  Indicador de turno actual
+-  Mensaje de victoria/empate
+-  Instrucciones en pantalla
+-  Línea ganadora resaltada en verde
+-  Controles responsivos (clic del ratón)
 
 ### Entrada de Usuario
-- ✓ Clic del ratón para colocar fichas
-- ✓ Cálculo automático de columna
-- ✓ Validación de coordenadas
-- ✓ Tecla ESPACIO para reiniciar
-- ✓ Prevención de movimientos durante game over
+-  Clic del ratón para colocar fichas
+-  Cálculo automático de columna
+-  Validación de coordenadas
+-  Tecla ESPACIO para reiniciar
+-  Prevención de movimientos durante game over
 
 ### Sistema Visual
-- ✓ Renderizado en tiempo real (queue_redraw)
-- ✓ Colores diferenciados (Rojo, Amarillo, Verde)
-- ✓ Tablero con fondo oscuro (DARK_SLATE_GRAY)
-- ✓ Círculos bien definidos
-- ✓ Línea ganadora visible
+-  Renderizado en tiempo real (queue_redraw)
+-  Colores diferenciados (Rojo, Amarillo, Verde)
+-  Tablero con fondo oscuro (DARK_SLATE_GRAY)
+-  Círculos bien definidos
+-  Línea ganadora visible
 
 ### Arquitectura
-- ✓ Separación Model-View-Controller (MVC)
-- ✓ Board.gd (Lógica pura)
-- ✓ Main.gd (Controlador + Vista)
-- ✓ UI.gd (Interfaz de usuario)
-- ✓ Comunicación por señales (signals)
-- ✓ Código modular y extensible
+-  Separación Model-View-Controller (MVC)
+-  Board.gd (Lógica pura)
+-  Main.gd (Controlador + Vista)
+-  UI.gd (Interfaz de usuario)
+-  Comunicación por señales (signals)
+-  Código modular y extensible
 
-## Características NO Implementadas (por Solicitud)
+## Características NO Implementadas
 
-- ✗ Conectividad remota / Networking
-- ✗ Cliente-servidor multiplayer
-- ✗ RPC (Remote Procedure Calls)
-- ✗ Sincronización de red
-- ✗ Sistema de salas (room)
-- ✗ Dirección IP para conexión
+-  Conectividad remota / Networking
+-  Cliente-servidor multiplayer
+-  RPC (Remote Procedure Calls)
+-  Sincronización de red
+-  Sistema de salas (room)
+-  Dirección IP para conexión
 
 ## Características Opcionales NO Incluidas
 
@@ -227,12 +227,12 @@ REINICIO      Presionar ESPACIO            setup_game()
 
 ## Certificación de Calidad
 
-- ✓ Todas las funciones principales probadas
-- ✓ Sin crashes conocidos
-- ✓ Código modular y documentado
-- ✓ Arquitectura escalable
-- ✓ Performance óptimo
-- ✓ Interfaz responsiva
+-  Todas las funciones principales probadas
+-  Sin crashes conocidos
+-  Código modular y documentado
+-  Arquitectura escalable
+-  Performance óptimo
+-  Interfaz responsiva
 
 ---
 

@@ -8,8 +8,8 @@ Este repositorio forma parte de las actividades académicas de la carrera de **I
 
 ## Mecánicas de Juego
 * **Modos de Victoria:**
-    * **Línea de 4:** Alinear cuatro fichas de forma horizontal, vertical o diagonal.
-    * **Forma en T:** Estructura de 4 fichas formando una "T" en cualquiera de sus cuatro orientaciones.
+	* **Línea de 4:** Alinear cuatro fichas de forma horizontal, vertical o diagonal.
+	* **Forma en T:** Estructura de 4 fichas formando una "T" en cualquiera de sus cuatro orientaciones.
 * **Sistema de Turnos:** Temporizador activo de **33 segundos** por jugador.
 * **Condición de Partida:** Enfrentamientos al mejor de 3 rondas (gana quien alcance 3 puntos).
 

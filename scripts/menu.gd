@@ -102,7 +102,7 @@ func _on_exit_pressed() -> void:
 func _on_credits_pressed() -> void:
 	create_popup("CRÉDITOS", "Desarrolladores:\n\nGómez Mora, José Eduardo 
 Leyva Gómez, Carlos Fabian 
-Pichardo Sánchez, Daniel\n\nMateria: 
+Pichardo Sánchez, Daniel\nMateria: 
 Videojuegos en Red – IL386 
 Impartida por:  
 Mtra. Martha del Carmen Gutiérrez 

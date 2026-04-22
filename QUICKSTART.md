@@ -139,9 +139,9 @@ Cada dirección cuenta incrementally hacia adelante y atrás desde la posición.
 
 | Elemento | Color |
 |----------|-------|
-| Jugador 1 | 🔴 Rojo |
-| Jugador 2 | 🟡 Amarillo |
-| Victoria | 🟢 Verde (línea) |
+| Jugador 1 |  Rojo |
+| Jugador 2 |  Amarillo |
+| Victoria |  Verde (línea) |
 | Fondo | Gris oscuro |
 
 ## Extensiones Futuras
