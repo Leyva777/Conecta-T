@@ -15,12 +15,12 @@ const COLOR_HIGHLIGHT = Color(0.0, 1.0, 0.0)
 const COLOR_SCORE_PIECE_BG = Color(0.1, 0.5, 0.6)
 
 var board: Board
-var game_manager: Node2D
+var game_manager: GameManager
 
 func _ready() -> void:
 	board = get_parent().get_node_or_null("Board") as Board
-	game_manager = get_parent() as Node2D
-	
+	game_manager = get_parent() as GameManager
+
 	if not board or not game_manager:
 		return
 
@@ -31,15 +31,15 @@ func refresh() -> void:
 func _draw() -> void:
 	if not board or not game_manager:
 		return
-	
-	if "decorative_pieces" in game_manager:
+
+	if not game_manager.decorative_pieces.is_empty():
 		draw_decorative_pieces()
-	
+
 	draw_score_boards()
 	draw_board()
 	draw_pieces()
-	
-	if game_manager.get("game_over") and game_manager.get("winner") > 0:
+
+	if game_manager.game_over and game_manager.winner > 0:
 		draw_winning_line()
 
 func draw_board() -> void:
@@ -79,63 +79,43 @@ func draw_pieces() -> void:
 				draw_circle(Vector2(x, y), PIECE_SIZE / 2.0 - 6.0, color)
 
 func draw_winning_line() -> void:
-	var board_state = board.get_board_state()
-	var winning_positions = []
-	var winner = game_manager.get("winner")
-	
-	for row in range(ROWS):
-		for col in range(COLS - 3):
-			if board_state[row][col] == winner and board_state[row][col + 1] == winner and board_state[row][col + 2] == winner and board_state[row][col + 3] == winner:
-				winning_positions = [
-					Vector2(col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2),
-					Vector2((col + 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2)
-				]
-				break
-	
-	if winning_positions.is_empty():
-		for col in range(COLS):
-			for row in range(ROWS - 3):
-				if board_state[row][col] == winner and board_state[row + 1][col] == winner and board_state[row + 2][col] == winner and board_state[row + 3][col] == winner:
-					winning_positions = [
-						Vector2(col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2),
-						Vector2(col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, (row + 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2)
-					]
-					break
-	
-	if winning_positions.is_empty():
-		for col in range(COLS - 3):
-			for row in range(ROWS - 3):
-				if board_state[row][col] == winner and board_state[row + 1][col + 1] == winner and board_state[row + 2][col + 2] == winner and board_state[row + 3][col + 3] == winner:
-					winning_positions = [
-						Vector2(col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2),
-						Vector2((col + 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, (row + 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2)
-					]
-					break
-	
-	if winning_positions.is_empty():
-		for col in range(COLS - 3):
-			for row in range(3, ROWS):
-				if board_state[row][col] == winner and board_state[row - 1][col + 1] == winner and board_state[row - 2][col + 2] == winner and board_state[row - 3][col + 3] == winner:
-					winning_positions = [
-						Vector2(col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2),
-						Vector2((col + 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2, (row - 3) * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2)
-					]
-					break
-	
-	if winning_positions.size() == 2:
-		draw_line(winning_positions[0], winning_positions[1], COLOR_HIGHLIGHT, 5.0)
-	else:
-		highlight_t_shape()
+	var board_state: Array = board.get_board_state()
+	var winner: int = game_manager.winner
 
-# Función auxiliar para dibujar los aros de victoria más fácilmente
+	# [delta_col, delta_row] for each line direction
+	var directions: Array[Array] = [[1, 0], [0, 1], [1, 1], [1, -1]]
+	for dir in directions:
+		var dc: int = dir[0]
+		var dr: int = dir[1]
+		for row in range(ROWS):
+			for col in range(COLS):
+				var end_col: int = col + dc * 3
+				var end_row: int = row + dr * 3
+				if end_col < 0 or end_col >= COLS or end_row < 0 or end_row >= ROWS:
+					continue
+				if (board_state[row][col] == winner
+						and board_state[row + dr][col + dc] == winner
+						and board_state[row + dr * 2][col + dc * 2] == winner
+						and board_state[row + dr * 3][col + dc * 3] == winner):
+					draw_line(_cell_center(col, row), _cell_center(end_col, end_row), COLOR_HIGHLIGHT, 5.0)
+					return
+
+	highlight_t_shape()
+
+
+func _cell_center(col: int, row: int) -> Vector2:
+	return Vector2(
+		col * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2.0,
+		row * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2.0
+	)
+
+
 func _draw_highlight(c: int, r: int) -> void:
-	var x = c * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2.0
-	var y = r * (PIECE_SIZE + PADDING) + PIECE_SIZE / 2.0
-	draw_circle(Vector2(x, y), PIECE_SIZE / 2.0 + 3.0, COLOR_HIGHLIGHT)
+	draw_circle(_cell_center(c, r), PIECE_SIZE / 2.0 + 3.0, COLOR_HIGHLIGHT)
 
 func highlight_t_shape() -> void:
-	var board_state = board.get_board_state()
-	var winner = game_manager.get("winner")
+	var board_state: Array = board.get_board_state()
+	var winner: int = game_manager.winner
 	
 	for r in range(ROWS):
 		for c in range(COLS):
@@ -178,12 +158,10 @@ func highlight_t_shape() -> void:
 						return
 
 func draw_decorative_pieces() -> void:
-	var pieces = game_manager.get("decorative_pieces")
-	if pieces:
-		for piece in pieces:
-			var color = piece["color"]
-			color.a = 1.0 
-			draw_circle(Vector2(piece["x"], piece["y"]), piece["size"], color)
+	for piece in game_manager.decorative_pieces:
+		var color: Color = piece["color"]
+		color.a = 1.0
+		draw_circle(Vector2(piece["x"], piece["y"]), piece["size"], color)
 
 func draw_score_boards() -> void:
 	var piece_radius = 35.0  

@@ -4,8 +4,8 @@ class_name UI
 
 var turn_label: Label
 var score_label: Label
-var timer_label: Label 
-var exit_button: Button 
+var timer_label: Label
+var exit_button: Button
 
 func _ready() -> void:
 	turn_label = get_node_or_null("VBoxContainer/TurnLabel")
@@ -107,4 +107,4 @@ func show_draw() -> void:
 
 # Función que te devuelve al menú principal
 func _on_exit_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")

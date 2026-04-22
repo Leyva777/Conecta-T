@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beegh0hso31e5"
-path="res://.godot/imported/redDot.png-d25d178d73004355d701d7c3b2d68818.ctex"
+uid="uid://5ffph1ivuyal"
+path="res://.godot/imported/credits.png-90b9a326f6707a0fa8c36f808e4378d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://redDot.png"
-dest_files=["res://.godot/imported/redDot.png-d25d178d73004355d701d7c3b2d68818.ctex"]
+source_file="res://assets/credits.png"
+dest_files=["res://.godot/imported/credits.png-90b9a326f6707a0fa8c36f808e4378d8.ctex"]
 
 [params]
 

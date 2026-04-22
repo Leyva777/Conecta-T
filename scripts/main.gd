@@ -5,30 +5,28 @@ class_name GameManager
 @export var num_fichas: int = 40
 
 var board: Board
-var ui_layer: Node 
-var board_visual: Node2D
-var current_player = 1  
-var game_over = false
-var match_over = false 
-var winner = 0
+var ui_layer: Node
+var board_visual: BoardVisual
+var current_player: int = 1
+var game_over: bool = false
+var match_over: bool = false
+var winner: int = 0
 
-var score_player1 = 0  
-var score_player2 = 0  
-var round_number = 0   
+var score_player1: int = 0
+var score_player2: int = 0
+var round_number: int = 0
 
 var turn_time_left: float = 33.0
 var decorative_pieces = []
 
 func _ready() -> void:
-	randomize() 
 	board = get_node_or_null("Board") as Board
-	ui_layer = get_node_or_null("UI") 
-	board_visual = get_node_or_null("BoardVisual") as Node2D
-	
+	ui_layer = get_node_or_null("UI")
+	board_visual = get_node_or_null("BoardVisual") as BoardVisual
+
 	if not board or not board_visual:
 		return
-		
-	board.piece_placed.connect(_on_piece_placed)
+
 	call_deferred("center_board")
 	
 	create_decorative_pieces()
@@ -43,8 +41,8 @@ func center_board() -> void:
 		var viewport_size = get_viewport_rect().size
 		screen_width = viewport_size.x
 
-	var board_width = board.COLS * (64.0 + 10.0) 
-	var board_height = board.ROWS * (64.0 + 10.0)
+	var board_width: float = board.COLS * (BoardVisual.PIECE_SIZE + BoardVisual.PADDING)
+	var board_height: float = board.ROWS * (BoardVisual.PIECE_SIZE + BoardVisual.PADDING)
 	
 	board_visual.position.x = (screen_width - board_width) / 2.0
 	board_visual.position.y = 100.0
@@ -138,16 +136,13 @@ func _input(event: InputEvent) -> void:
 				get_tree().root.set_input_as_handled()
 
 func get_column_from_position(x: float) -> int:
-	const PIECE_SIZE = 64.0
-	const PADDING = 10.0
-	
 	if x < 0:
 		return -1
-	var board_width = board.COLS * (PIECE_SIZE + PADDING)
+	var col_width: float = BoardVisual.PIECE_SIZE + BoardVisual.PADDING
+	var board_width: float = board.COLS * col_width
 	if x > board_width:
 		return -1
-		
-	return int(x / (PIECE_SIZE + PADDING))
+	return int(x / col_width)
 
 func place_piece(col: int) -> void:
 	if board.place_piece(col, current_player):
@@ -158,6 +153,9 @@ func place_piece(col: int) -> void:
 			game_over = true
 			winner = current_player
 			round_number += 1
+			turn_time_left = 33.0
+			if ui_layer and ui_layer.has_method("update_timer_display"):
+				ui_layer.update_timer_display(int(ceil(turn_time_left)))
 			
 			if current_player == 1:
 				score_player1 += 1
@@ -181,6 +179,9 @@ func place_piece(col: int) -> void:
 		elif board.is_board_full():
 			game_over = true
 			round_number += 1
+			turn_time_left = 33.0
+			if ui_layer and ui_layer.has_method("update_timer_display"):
+				ui_layer.update_timer_display(int(ceil(turn_time_left)))
 			_refresh_visual()
 			
 			if ui_layer and ui_layer.has_method("show_draw"):
@@ -231,8 +232,8 @@ func show_match_winner_screen(winner_name: String) -> void:
 	vbox.add_child(button)
 
 func _refresh_visual() -> void:
-	if board_visual and board_visual.has_method("refresh"):
-		board_visual.call("refresh")
+	if board_visual:
+		board_visual.refresh()
 
 func reset_round() -> void:
 	if match_over:
@@ -249,5 +250,4 @@ func reset_round() -> void:
 		ui_layer.update_score_display(score_player1, score_player2)
 	_refresh_visual()
 
-func _on_piece_placed(_col: int, _row: int, _player: int) -> void:
-	pass
+

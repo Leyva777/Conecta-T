@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs51tmug4ui5l"
-path="res://.godot/imported/flexa.png-44b8408f823d36f2e84572812b6f3438.ctex"
+uid="uid://beegh0hso31e5"
+path="res://.godot/imported/redDot.png-86424dad29f1081bde0fe2da7ca25866.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://flexa.png"
-dest_files=["res://.godot/imported/flexa.png-44b8408f823d36f2e84572812b6f3438.ctex"]
+source_file="res://assets/redDot.png"
+dest_files=["res://.godot/imported/redDot.png-86424dad29f1081bde0fe2da7ca25866.ctex"]
 
 [params]
 

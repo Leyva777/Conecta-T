@@ -21,7 +21,6 @@ func _ready() -> void:
 	
 	var play_btn = get_node_or_null("PlayButton")
 	var exit_btn = get_node_or_null("ExitButton")
-	# Nota: Si sacaste los botones del VBoxContainer como sugerí, cambia estas dos líneas por ("TutorialButton") a secas.
 	var tutorial_btn = get_node_or_null("VBoxContainer/TutorialButton")
 	var credits_btn = get_node_or_null("VBoxContainer/CreditsButton")
 	
@@ -60,10 +59,9 @@ func _on_button_hover(btn: Button, is_hover: bool) -> void:
 
 # --- LÓGICA DE FICHAS Y POPUPS ---
 func create_decorative_pieces() -> void:
-	var screen_width = ProjectSettings.get_setting("display/window/size/viewport_width")
-	if screen_width == null or screen_width == 0: screen_width = 1152
-	var screen_height = ProjectSettings.get_setting("display/window/size/viewport_height")
-	if screen_height == null or screen_height == 0: screen_height = 648
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var screen_width: float = viewport_size.x
+	var screen_height: float = viewport_size.y
 	
 	for i in range(num_fichas):
 		var piece = {
@@ -76,12 +74,12 @@ func create_decorative_pieces() -> void:
 		decorative_pieces.append(piece)
 
 func _process(delta: float) -> void:
-	if decorative_pieces.is_empty() or not bg_canvas: return
-	
-	var screen_width = ProjectSettings.get_setting("display/window/size/viewport_width")
-	if screen_width == null or screen_width == 0: screen_width = 1152
-	var screen_height = ProjectSettings.get_setting("display/window/size/viewport_height")
-	if screen_height == null or screen_height == 0: screen_height = 648
+	if decorative_pieces.is_empty() or not bg_canvas:
+		return
+
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var screen_width: float = viewport_size.x
+	var screen_height: float = viewport_size.y
 	
 	for piece in decorative_pieces:
 		piece["x"] += piece["velocity"].x * delta
@@ -96,7 +94,7 @@ func _on_canvas_draw() -> void:
 		bg_canvas.draw_circle(Vector2(piece["x"], piece["y"]), piece["size"], piece["color"])
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fbhkpihayfnc"
-path="res://.godot/imported/ConectaT.png-7d9e1c244fb9b7ea30f32fd004c0d44f.ctex"
+uid="uid://od1v68phrahr"
+path="res://.godot/imported/tutorial.png-e035c6ac9312f35c2cd00cdf4bcfb1d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ConectaT.png"
-dest_files=["res://.godot/imported/ConectaT.png-7d9e1c244fb9b7ea30f32fd004c0d44f.ctex"]
+source_file="res://assets/tutorial.png"
+dest_files=["res://.godot/imported/tutorial.png-e035c6ac9312f35c2cd00cdf4bcfb1d8.ctex"]
 
 [params]
 

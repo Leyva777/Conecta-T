@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://od1v68phrahr"
-path="res://.godot/imported/tutorial.png-89f38b20d1b01c64cbb17791479bd4e3.ctex"
+uid="uid://cs51tmug4ui5l"
+path="res://.godot/imported/flexa.png-a979fb6634a725b750e86108cdc1be3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tutorial.png"
-dest_files=["res://.godot/imported/tutorial.png-89f38b20d1b01c64cbb17791479bd4e3.ctex"]
+source_file="res://assets/flexa.png"
+dest_files=["res://.godot/imported/flexa.png-a979fb6634a725b750e86108cdc1be3f.ctex"]
 
 [params]
 
