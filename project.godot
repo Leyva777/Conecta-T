@@ -8,12 +8,16 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Conecta-T"
 config/description="Juego de Conecta-T (Connect Four) local para dos jugadores"
-run/main_scene="res://menu.tscn"
-config/features=PackedStringArray("4.5", "Forward Plus")
+run/main_scene="res://scenes/menu.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
 
 [rendering]
 

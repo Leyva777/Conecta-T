@@ -96,7 +96,7 @@ func _on_canvas_draw() -> void:
 		bg_canvas.draw_circle(Vector2(piece["x"], piece["y"]), piece["size"], piece["color"])
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
