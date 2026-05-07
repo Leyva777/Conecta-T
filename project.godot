@@ -19,6 +19,10 @@ config/description="Juego de Conecta-T (Connect Four) local para dos jugadores"
 run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 
+[autoload]
+
+Network="*uid://cdtxfjy6sxa13"
+
 [rendering]
 
 environment/defaults/default_clear_color=Color(1, 1, 1, 1)

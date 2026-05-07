@@ -17,6 +17,10 @@ offset_top = -40.0
 offset_right = -9.0
 offset_bottom = -40.0
 script = ExtResource("1_13sgg")
+num_fichas = null
+hover_scale = null
+normal_scale = null
+transition_time = null
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=519140638]

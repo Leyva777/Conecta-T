@@ -94,6 +94,121 @@ func _on_canvas_draw() -> void:
 		bg_canvas.draw_circle(Vector2(piece["x"], piece["y"]), piece["size"], piece["color"])
 
 func _on_play_pressed() -> void:
+	_show_multiplayer_popup()
+
+func _show_multiplayer_popup() -> void:
+	var canvas = CanvasLayer.new()
+	canvas.layer = 100
+	add_child(canvas)
+
+	var bg = ColorRect.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0, 0, 0, 0.8)
+	canvas.add_child(bg)
+
+	var center = CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(center)
+
+	var panel = PanelContainer.new()
+	panel.custom_minimum_size = Vector2(500, 320)
+	center.add_child(panel)
+
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color(0.12, 0.61, 0.72)
+	style.set_corner_radius_all(20)
+	panel.add_theme_stylebox_override("panel", style)
+
+	var margin = MarginContainer.new()
+	margin.add_theme_constant_override("margin_top", 30)
+	margin.add_theme_constant_override("margin_bottom", 30)
+	margin.add_theme_constant_override("margin_left", 30)
+	margin.add_theme_constant_override("margin_right", 30)
+	panel.add_child(margin)
+
+	var vbox = VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 16)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	margin.add_child(vbox)
+
+	var title_lbl = Label.new()
+	title_lbl.text = "MODO DE JUEGO"
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_size_override("font_size", 32)
+	vbox.add_child(title_lbl)
+
+	# Campo de IP para el cliente
+	var ip_lbl = Label.new()
+	ip_lbl.text = "IP del servidor (para unirse):"
+	ip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ip_lbl.add_theme_font_size_override("font_size", 16)
+	vbox.add_child(ip_lbl)
+
+	var ip_input = LineEdit.new()
+	ip_input.text = "127.0.0.1"
+	ip_input.placeholder_text = "Ej: 192.168.1.5"
+	ip_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ip_input.custom_minimum_size = Vector2(300, 40)
+	ip_input.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ip_input.add_theme_font_size_override("font_size", 18)
+	vbox.add_child(ip_input)
+
+	# Botones
+	var btn_style_host = StyleBoxFlat.new()
+	btn_style_host.bg_color = Color(0.1, 0.6, 0.2)
+	btn_style_host.set_corner_radius_all(10)
+
+	var btn_style_join = StyleBoxFlat.new()
+	btn_style_join.bg_color = Color(0.1, 0.3, 0.8)
+	btn_style_join.set_corner_radius_all(10)
+
+	var btn_style_close = StyleBoxFlat.new()
+	btn_style_close.bg_color = Color(0.85, 0.1, 0.1)
+	btn_style_close.set_corner_radius_all(10)
+
+	var host_btn = Button.new()
+	host_btn.text = "🏠 Crear Servidor (Host)"
+	host_btn.custom_minimum_size = Vector2(280, 50)
+	host_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	host_btn.add_theme_font_size_override("font_size", 18)
+	host_btn.add_theme_stylebox_override("normal", btn_style_host)
+	host_btn.add_theme_stylebox_override("hover", btn_style_host)
+	host_btn.pressed.connect(func():
+		canvas.queue_free()
+		_on_host_pressed()
+	)
+	vbox.add_child(host_btn)
+
+	var join_btn = Button.new()
+	join_btn.text = "🔗 Unirse al Servidor"
+	join_btn.custom_minimum_size = Vector2(280, 50)
+	join_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	join_btn.add_theme_font_size_override("font_size", 18)
+	join_btn.add_theme_stylebox_override("normal", btn_style_join)
+	join_btn.add_theme_stylebox_override("hover", btn_style_join)
+	join_btn.pressed.connect(func():
+		Network.server_address = ip_input.text.strip_edges()
+		canvas.queue_free()
+		_on_join_pressed()
+	)
+	vbox.add_child(join_btn)
+
+	var close_btn = Button.new()
+	close_btn.text = "CANCELAR"
+	close_btn.custom_minimum_size = Vector2(150, 40)
+	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close_btn.add_theme_font_size_override("font_size", 16)
+	close_btn.add_theme_stylebox_override("normal", btn_style_close)
+	close_btn.add_theme_stylebox_override("hover", btn_style_close)
+	close_btn.pressed.connect(func(): canvas.queue_free())
+	vbox.add_child(close_btn)
+
+func _on_host_pressed() -> void:
+	Network.create_server()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+func _on_join_pressed() -> void:
+	Network.join_game()
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_exit_pressed() -> void:

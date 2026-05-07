@@ -105,6 +105,23 @@ func show_draw() -> void:
 		turn_label.text = "¡EMPATE!"
 		turn_label.label_settings.font_color = Color.GRAY
 
+func show_waiting() -> void:
+	if turn_label:
+		if turn_label.label_settings == null:
+			turn_label.label_settings = LabelSettings.new()
+		turn_label.text = "Esperando\njugador 2..."
+		turn_label.label_settings.font_color = Color(0.2, 0.8, 1.0)
+		turn_label.label_settings.font_size = 36
+
+func show_disconnected() -> void:
+	if turn_label:
+		if turn_label.label_settings == null:
+			turn_label.label_settings = LabelSettings.new()
+		turn_label.text = "¡Jugador\ndesconectado!"
+		turn_label.label_settings.font_color = Color.RED
+		turn_label.label_settings.font_size = 32
+
 # Función que te devuelve al menú principal
 func _on_exit_pressed() -> void:
+	Network.disconnect_from_game()
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
